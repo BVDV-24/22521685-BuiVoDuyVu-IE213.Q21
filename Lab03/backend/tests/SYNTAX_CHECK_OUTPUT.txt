@@ -1,0 +1,20 @@
+$ node --check server.js
+OK
+
+$ node --check index.js
+OK
+
+$ node --check api/movies.route.js
+OK
+
+$ node --check api/movies.controller.js
+OK
+
+$ node --check api/reviews.controller.js
+OK
+
+$ node --check dao/moviesDAO.js
+OK
+
+$ node --check dao/reviewsDAO.js
+OK

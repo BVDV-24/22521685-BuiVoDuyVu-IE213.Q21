@@ -1,0 +1,41 @@
+### Root health check
+GET http://localhost:3000/
+
+### Get movie list
+GET http://localhost:3000/api/v1/movies
+
+### Get ratings
+GET http://localhost:3000/api/v1/movies/ratings
+
+### Get movie by id with reviews joined by $lookup
+GET http://localhost:3000/api/v1/movies/id/573a1390f29313caabcd446f
+
+### Add review - user_id must be MSSV
+POST http://localhost:3000/api/v1/movies/review
+Content-Type: application/json
+
+{
+  "movie_id": "573a1390f29313caabcd446f",
+  "review": "good movie from Lab03",
+  "user_id": "22521685",
+  "name": "BuiVoDuyVu"
+}
+
+### Update review - sample request
+PUT http://localhost:3000/api/v1/movies/review
+Content-Type: application/json
+
+{
+  "review_id": "665f0a000000000000000001",
+  "review": "updated review from Lab03",
+  "user_id": "22521685"
+}
+
+### Delete review - sample request
+DELETE http://localhost:3000/api/v1/movies/review
+Content-Type: application/json
+
+{
+  "review_id": "665f0a000000000000000001",
+  "user_id": "22521685"
+}

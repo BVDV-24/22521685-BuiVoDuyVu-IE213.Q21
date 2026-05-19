@@ -1,0 +1,38 @@
+{
+  "post_review": {
+    "method": "POST",
+    "path": "/api/v1/movies/review",
+    "body": {
+      "movie_id": "573a1390f29313caabcd4135",
+      "review": "good movie",
+      "user_id": "22521685",
+      "name": "Bui Vo Duy Vu"
+    },
+    "response": {
+      "status": "success"
+    }
+  },
+  "update_review": {
+    "method": "PUT",
+    "path": "/api/v1/movies/review",
+    "body": {
+      "review_id": "665f0a000000000000000001",
+      "review": "updated review",
+      "user_id": "22521685"
+    },
+    "response": {
+      "status": "success"
+    }
+  },
+  "delete_review": {
+    "method": "DELETE",
+    "path": "/api/v1/movies/review",
+    "body": {
+      "review_id": "665f0a000000000000000001",
+      "user_id": "22521685"
+    },
+    "response": {
+      "status": "success"
+    }
+  }
+}

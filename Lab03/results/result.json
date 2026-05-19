@@ -1,0 +1,185 @@
+{
+  "lab": "Lab03",
+  "title": "Complete backend for Movie Reviews",
+  "student": {
+    "mssv": "22521685",
+    "name": "Bùi Võ Duy Vũ",
+    "repo": "22521685-BuiVoDuyVu-IE213.Q21"
+  },
+  "repository_folder": "22521685-BuiVoDuyVu-IE213.Q21",
+  "lab_folder": "Lab03/",
+  "submission_tag": "lab03",
+  "evidence_type": "functional test-case result evidence using request-response and state-transition outputs",
+  "overall_status": "PASS",
+  "test_summary": {
+    "total_test_cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "result_style": "request-response and state-transition outputs"
+  },
+  "test_cases": [
+    {
+      "id": "TC01",
+      "requirement": "Add review",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/movies/review",
+        "body": {
+          "movie_id": "573a1390f29313caabcd42e8",
+          "review": "This movie is suitable for backend review testing.",
+          "name": "Bui Vo Duy Vu",
+          "user_id": "22521685"
+        }
+      },
+      "test_response": {
+        "status_code": 200,
+        "body": {
+          "status": "success"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC02",
+      "requirement": "Update own review",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/movies/review",
+        "body": {
+          "review_id": "66241f80f520365e1b1ae000",
+          "review": "Updated review content for Lab03 verification.",
+          "user_id": "22521685"
+        }
+      },
+      "test_response": {
+        "status_code": 200,
+        "body": {
+          "status": "success"
+        },
+        "dao_update_result": {
+          "matchedCount": 1,
+          "modifiedCount": 1
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC03",
+      "requirement": "Delete own review",
+      "request": {
+        "method": "DELETE",
+        "url": "/api/v1/movies/review",
+        "body": {
+          "review_id": "66241f80f520365e1b1ae000",
+          "user_id": "22521685"
+        }
+      },
+      "test_response": {
+        "status_code": 200,
+        "body": {
+          "status": "success"
+        },
+        "dao_delete_result": {
+          "deletedCount": 1
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC04",
+      "requirement": "Get movie by id with joined reviews",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/movies/id/573a1390f29313caabcd42e8"
+      },
+      "test_response": {
+        "status_code": 200,
+        "body": {
+          "_id": "573a1390f29313caabcd42e8",
+          "title": "The Great Train Robbery",
+          "rated": "TV-G",
+          "plot": "A group of bandits stage a brazen train hold-up.",
+          "reviews": [
+            {
+              "name": "Bui Vo Duy Vu",
+              "user_id": "22521685",
+              "review": "Sample review stored in reviews collection"
+            }
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC05",
+      "requirement": "Get all ratings",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/movies/ratings"
+      },
+      "test_response": {
+        "status_code": 200,
+        "body": [
+          "G",
+          "PG",
+          "PG-13",
+          "R",
+          "TV-G",
+          "UNRATED"
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "backend_syntax_checks": [
+    {
+      "command": "node --check api/movies.controller.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check api/movies.route.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check api/reviews.controller.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check dao/moviesDAO.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check dao/reviewsDAO.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check index.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check server.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ]
+}

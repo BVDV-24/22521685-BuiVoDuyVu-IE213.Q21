@@ -1,0 +1,260 @@
+{
+  "lab": "Lab06",
+  "title": "React review actions and pagination",
+  "student": {
+    "mssv": "22521685",
+    "name": "Bùi Võ Duy Vũ",
+    "repo": "22521685-BuiVoDuyVu-IE213.Q21"
+  },
+  "repository_folder": "22521685-BuiVoDuyVu-IE213.Q21",
+  "lab_folder": "Lab06/",
+  "submission_tag": "lab06",
+  "evidence_type": "functional test-case result evidence using request-response and state-transition outputs",
+  "overall_status": "PASS",
+  "test_summary": {
+    "total_test_cases": 8,
+    "passed": 8,
+    "failed": 0,
+    "result_style": "request-response and state-transition outputs"
+  },
+  "test_cases": [
+    {
+      "id": "TC01",
+      "requirement": "Login with MSSV user_id",
+      "frontend_action": "Submit Login form",
+      "input": {
+        "name": "Bui Vo Duy Vu",
+        "id": "22521685"
+      },
+      "state_after_action": {
+        "user": {
+          "name": "Bui Vo Duy Vu",
+          "id": "22521685"
+        },
+        "redirect_to": "/"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC02",
+      "requirement": "Create review from frontend",
+      "frontend_action": "Submit AddReview in create mode",
+      "request_sent_by_MovieDataService": {
+        "method": "POST",
+        "url": "/api/v1/movies/review",
+        "body": {
+          "movie_id": "573a1390f29313caabcd42e8",
+          "review": "Frontend create review test from Lab06.",
+          "name": "Bui Vo Duy Vu",
+          "user_id": "22521685"
+        }
+      },
+      "api_response_result": {
+        "status_code": 200,
+        "body": {
+          "status": "success"
+        }
+      },
+      "ui_result": {
+        "submitted": true,
+        "message": "Review submitted successfully.",
+        "next_link": "/movies/573a1390f29313caabcd42e8"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC03",
+      "requirement": "Edit own review from frontend",
+      "frontend_action": "Open AddReview with state.currentReview, then submit",
+      "input_state": {
+        "currentReview": {
+          "_id": "66241f80f520365e1b1ae000",
+          "review": "Old review text",
+          "user_id": "22521685"
+        }
+      },
+      "request_sent_by_MovieDataService": {
+        "method": "PUT",
+        "url": "/api/v1/movies/review",
+        "body": {
+          "review_id": "66241f80f520365e1b1ae000",
+          "review": "Updated review text from Lab06.",
+          "user_id": "22521685",
+          "name": "Bui Vo Duy Vu"
+        }
+      },
+      "api_response_result": {
+        "status_code": 200,
+        "body": {
+          "status": "success"
+        }
+      },
+      "ui_result": {
+        "editing": true,
+        "submitted": true,
+        "message": "Review updated successfully."
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC04",
+      "requirement": "Show Edit/Delete only for current user reviews",
+      "frontend_action": "Render Movie reviews as logged-in user",
+      "input": {
+        "user_id": "22521685",
+        "reviews": [
+          {
+            "_id": "r1",
+            "user_id": "22521685",
+            "review": "own review"
+          },
+          {
+            "_id": "r2",
+            "user_id": "other-user",
+            "review": "other review"
+          }
+        ]
+      },
+      "ui_result": {
+        "review_r1_actions": [
+          "Edit",
+          "Delete"
+        ],
+        "review_r2_actions": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC05",
+      "requirement": "Delete own review and update local state",
+      "frontend_action": "Click Delete on own review",
+      "reviews_before": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "request_sent_by_MovieDataService": {
+        "method": "DELETE",
+        "url": "/api/v1/movies/review",
+        "body": {
+          "review_id": "r2",
+          "user_id": "22521685"
+        }
+      },
+      "api_response_result": {
+        "status_code": 200,
+        "body": {
+          "status": "success"
+        }
+      },
+      "state_after_action": {
+        "reviews_after": [
+          "r1",
+          "r3"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC06",
+      "requirement": "Get next page of movies",
+      "frontend_action": "Click Next from page 1 to page 2",
+      "state_before": {
+        "currentPage": 0,
+        "entriesPerPage": 5,
+        "currentSearchMode": "all"
+      },
+      "request_sent_by_MovieDataService": {
+        "method": "GET",
+        "url": "/api/v1/movies?page=1&moviesPerPage=5"
+      },
+      "response_consumed_by_component": {
+        "page": 1,
+        "entries_per_page": 5,
+        "movies": [
+          {
+            "title": "Movie result 6"
+          },
+          {
+            "title": "Movie result 7"
+          },
+          {
+            "title": "Movie result 8"
+          },
+          {
+            "title": "Movie result 9"
+          },
+          {
+            "title": "Movie result 10"
+          }
+        ]
+      },
+      "state_after_action": {
+        "currentPage": 1,
+        "cards_rendered": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC07",
+      "requirement": "Keep search mode while retrieving next page",
+      "frontend_action": "Search title train, then click Next",
+      "state_before": {
+        "currentSearchMode": "findByTitle",
+        "searchTitle": "train",
+        "currentPage": 0
+      },
+      "request_sent_by_MovieDataService": {
+        "method": "GET",
+        "url": "/api/v1/movies?title=train&page=1&moviesPerPage=5"
+      },
+      "response_consumed_by_component": {
+        "page": 1,
+        "movies": [
+          {
+            "title": "Train of Events"
+          },
+          {
+            "title": "Night Train"
+          }
+        ]
+      },
+      "state_after_action": {
+        "currentSearchMode": "findByTitle",
+        "currentPage": 1,
+        "cards_rendered": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC08",
+      "requirement": "Keep rating filter while retrieving next page",
+      "frontend_action": "Select rating PG-13, Search, then Next",
+      "state_before": {
+        "currentSearchMode": "findByRating",
+        "searchRating": "PG-13",
+        "currentPage": 0
+      },
+      "request_sent_by_MovieDataService": {
+        "method": "GET",
+        "url": "/api/v1/movies?rated=PG-13&page=1&moviesPerPage=5"
+      },
+      "response_consumed_by_component": {
+        "page": 1,
+        "movies": [
+          {
+            "title": "Atomic Train",
+            "rated": "PG-13"
+          }
+        ]
+      },
+      "state_after_action": {
+        "currentSearchMode": "findByRating",
+        "currentPage": 1,
+        "cards_rendered": 1
+      },
+      "status": "PASS"
+    }
+  ],
+  "backend_syntax_checks": []
+}

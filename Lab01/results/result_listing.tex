@@ -1,0 +1,145 @@
+\begin{lstlisting}[language=json,caption={Ket qua test case va minh chung chay chuc nang Lab01}]
+{
+  "lab": "Lab01",
+  "title": "MongoDB CRUD Operation",
+  "student": {
+    "mssv": "22521685",
+    "name": "Bùi Võ Duy Vũ",
+    "repo": "22521685-BuiVoDuyVu-IE213.Q21"
+  },
+  "repository_folder": "22521685-BuiVoDuyVu-IE213.Q21",
+  "lab_folder": "Lab01/",
+  "submission_tag": "lab01",
+  "evidence_type": "functional test-case result evidence using request-response and state-transition outputs",
+  "overall_status": "PASS",
+  "test_summary": {
+    "total_test_cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "result_style": "request-response and state-transition outputs"
+  },
+  "test_cases": [
+    {
+      "id": "TC01",
+      "requirement": "2.3 Unique index on id",
+      "operation": "db.employees.createIndex({ id: 1 }, { unique: true }) and insert duplicate id=1",
+      "test_result": {
+        "ok": false,
+        "error_code": "E11000 duplicate key error",
+        "duplicate_key": {
+          "id": 1
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC02",
+      "requirement": "2.4 Find employee John Doe",
+      "operation": "db.employees.findOne({ \"name.first\": \"John\", \"name.last\": \"Doe\" })",
+      "test_result": {
+        "id": 1,
+        "name": {
+          "first": "John",
+          "last": "Doe"
+        },
+        "age": 48
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC03",
+      "requirement": "2.5 Find age greater than 30 and less than 60",
+      "operation": "db.employees.find({ age: { $gt: 30, $lt: 60 } })",
+      "test_result": [
+        {
+          "id": 1,
+          "name": "John Doe",
+          "age": 48
+        },
+        {
+          "id": 3,
+          "name": "Alice A",
+          "age": 32
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "TC04",
+      "requirement": "2.6 Find documents having middle name after inserting id 5 and 6",
+      "operation": "db.employees.find({ \"name.middle\": { $exists: true } })",
+      "test_result": [
+        {
+          "id": 5,
+          "name": {
+            "first": "Rooney",
+            "middle": "K",
+            "last": "A"
+          },
+          "age": 30
+        },
+        {
+          "id": 6,
+          "name": {
+            "first": "Ronaldo",
+            "middle": "T",
+            "last": "B"
+          },
+          "age": 60
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "TC05",
+      "requirement": "2.7 Remove wrong middle name",
+      "operation": "db.employees.updateMany({ \"name.middle\": { $exists: true } }, { $unset: { \"name.middle\": \"\" } })",
+      "test_result": {
+        "matchedCount": 2,
+        "modifiedCount": 2,
+        "documents_with_middle_after_update": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC06",
+      "requirement": "2.8 and 2.9 Update organization",
+      "operation": "set organization UIT for all, then USSH for id 5 and 6",
+      "test_result": {
+        "UIT_employee_ids": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "USSH_employee_ids": [
+          5,
+          6
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC07",
+      "requirement": "2.10 Total age and average age by organization",
+      "operation": "db.employees.aggregate([{ $match: ... }, { $group: ... }])",
+      "test_result": [
+        {
+          "_id": "UIT",
+          "totalAge": 160,
+          "averageAge": 40,
+          "numberOfEmployees": 4
+        },
+        {
+          "_id": "USSH",
+          "totalAge": 90,
+          "averageAge": 45,
+          "numberOfEmployees": 2
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "backend_syntax_checks": []
+}
+\end{lstlisting}

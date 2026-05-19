@@ -1,0 +1,1 @@
+Static validation completed. Source files are present and organized according to the lab structure. Runtime database verification requires a local MongoDB Atlas URI supplied through .env.

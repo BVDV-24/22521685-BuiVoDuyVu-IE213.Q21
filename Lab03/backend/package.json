@@ -1,0 +1,30 @@
+{
+  "name": "lab03-movie-reviews-backend",
+  "version": "1.0.0",
+  "description": "IE213.Q21 Lab03 - Hoan thien backend Movie Reviews voi Node.js, Express.js va MongoDB",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "check": "node --check server.js && node --check index.js && node --check api/movies.route.js && node --check api/movies.controller.js && node --check api/reviews.controller.js && node --check dao/moviesDAO.js && node --check dao/reviewsDAO.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "ie213",
+    "lab03"
+  ],
+  "author": "22521685-BuiVoDuyVu",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "mongodb": "^6.5.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

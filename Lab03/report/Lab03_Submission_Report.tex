@@ -1,0 +1,53 @@
+
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{array,longtable,xcolor,listings,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\lstdefinelanguage{json}{
+  basicstyle=\ttfamily\scriptsize,
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  literate={á}{{\'a}}1 {à}{{\`a}}1 {ả}{{\h a}}1 {ã}{{\~a}}1 {ạ}{{\d a}}1
+           {ă}{{\u a}}1 {â}{{\^a}}1 {đ}{{\dj}}1 {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1
+           {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1 {ơ}{{\ohorn}}1 {ú}{{\'u}}1 {ư}{{\uhorn}}1
+           {ý}{{\'y}}1 {Đ}{{\DJ}}1 {Á}{{\'A}}1 {É}{{\'E}}1
+}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,columns=fullflexible,showstringspaces=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries BÁO CÁO BÀI THỰC HÀNH 3}\\[4pt]
+{\large Hoàn thiện Back-end cho ứng dụng minh hoạ}\\[8pt]
+\end{center}
+\begin{longtable}{|p{0.32\linewidth}|p{0.58\linewidth}|}
+\hline
+\textbf{MSSV} & 22521685 \\ \hline
+\textbf{Họ tên} & Bùi Võ Duy Vũ \\ \hline
+\textbf{Repository} & 22521685-BuiVoDuyVu-IE213.Q21 \\ \hline
+\textbf{Thư mục lab} & Lab03/ \\ \hline
+\textbf{Tag nộp bài} & lab03 \\ \hline
+\end{longtable}
+\section*{Tổng quan}
+Bài thực hành bổ sung các endpoint review và các endpoint mở rộng cho movie detail, ratings.
+\section*{Nội dung đã triển khai}
+\begin{itemize}
+  \item Tạo route POST/PUT/DELETE cho /review.
+  \item Tạo ReviewsController với apiPostReview, apiUpdateReview và apiDeleteReview.
+  \item Tạo ReviewsDAO với insertOne, updateOne và deleteOne.
+  \item Tạo endpoint get movie by id kèm reviews.
+  \item Tạo endpoint lấy danh sách rating.
+\end{itemize}
+\section*{Minh chứng kết quả test case}
+Phần dưới đây được tạo từ tệp \texttt{results/result.json}. Nội dung được trình bày theo dạng test case với input, thao tác thực hiện và output thu được, ví dụ kết quả truy vấn MongoDB, phản hồi API hoặc trạng thái giao diện sau khi xử lý.
+
+\input{../results/result_listing.tex}
+\section*{Kết luận}
+Mã nguồn và báo cáo được tổ chức trong đúng thư mục Lab03/. Phần kết quả được trình bày bằng JSON/LaTeX listing để giảng viên có thể kiểm tra trực tiếp theo từng test case.
+\end{document}

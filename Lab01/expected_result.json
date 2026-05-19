@@ -1,0 +1,20 @@
+{
+  "database": "22521685-IE213",
+  "collection": "employees",
+  "final_count": 6,
+  "expected_aggregation": [
+    {
+      "_id": "UIT",
+      "totalAge": 160,
+      "averageAge": 40,
+      "numberOfEmployees": 4
+    },
+    {
+      "_id": "USSH",
+      "totalAge": 90,
+      "averageAge": 45,
+      "numberOfEmployees": 2
+    }
+  ],
+  "tag": "lab01"
+}

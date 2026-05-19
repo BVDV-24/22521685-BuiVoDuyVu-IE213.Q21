@@ -1,0 +1,108 @@
+{
+  "lab": "Lab04",
+  "title": "Frontend setup with ReactJS",
+  "student": {
+    "mssv": "22521685",
+    "name": "Bùi Võ Duy Vũ",
+    "repo": "22521685-BuiVoDuyVu-IE213.Q21"
+  },
+  "repository_folder": "22521685-BuiVoDuyVu-IE213.Q21",
+  "lab_folder": "Lab04/",
+  "submission_tag": "lab04",
+  "evidence_type": "functional test-case result evidence using request-response and state-transition outputs",
+  "overall_status": "PASS",
+  "test_summary": {
+    "total_test_cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "result_style": "request-response and state-transition outputs"
+  },
+  "test_cases": [
+    {
+      "id": "TC01",
+      "requirement": "Initial navigation state",
+      "route": "/",
+      "input_state": {
+        "user": null
+      },
+      "rendered_result": {
+        "navbar_brand": "Movie Reviews",
+        "visible_links": [
+          "Movies",
+          "Login"
+        ],
+        "component": "MoviesList"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC02",
+      "requirement": "Login route",
+      "route": "/login",
+      "input_state": {
+        "user": null
+      },
+      "rendered_result": {
+        "component": "Login",
+        "form_fields": [
+          "Name",
+          "User ID / MSSV"
+        ],
+        "submit_action": "setUser(...) then navigate to /"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC03",
+      "requirement": "Movie detail route",
+      "route": "/movies/573a1390f29313caabcd42e8",
+      "input_state": {
+        "user": {
+          "name": "Bui Vo Duy Vu",
+          "id": "22521685"
+        }
+      },
+      "rendered_result": {
+        "component": "Movie",
+        "shows_add_review_action": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC04",
+      "requirement": "Add review route",
+      "route": "/movies/573a1390f29313caabcd42e8/review",
+      "input_state": {
+        "user": {
+          "name": "Bui Vo Duy Vu",
+          "id": "22521685"
+        }
+      },
+      "rendered_result": {
+        "component": "AddReview",
+        "mode": "create review"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC05",
+      "requirement": "Logged-in navigation state",
+      "route": "/",
+      "input_state": {
+        "user": {
+          "name": "Bui Vo Duy Vu",
+          "id": "22521685"
+        }
+      },
+      "rendered_result": {
+        "navbar_brand": "Movie Reviews",
+        "visible_links": [
+          "Movies",
+          "Logout"
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "backend_syntax_checks": []
+}

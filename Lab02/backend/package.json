@@ -1,0 +1,30 @@
+{
+  "name": "lab02-movie-reviews-backend",
+  "version": "1.0.0",
+  "description": "Lab 02 backend for IE213.Q21 - Node.js, Express.js and MongoDB Atlas setup.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "check": "node --check server.js && node --check index.js && node --check api/movies.route.js && node --check api/movies.controller.js && node --check dao/moviesDAO.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "ie213",
+    "lab02"
+  ],
+  "author": "Bui Vo Duy Vu - 22521685",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb": "^6.13.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

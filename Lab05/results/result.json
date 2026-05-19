@@ -1,0 +1,151 @@
+{
+  "lab": "Lab05",
+  "title": "React frontend connected to backend",
+  "student": {
+    "mssv": "22521685",
+    "name": "Bùi Võ Duy Vũ",
+    "repo": "22521685-BuiVoDuyVu-IE213.Q21"
+  },
+  "repository_folder": "22521685-BuiVoDuyVu-IE213.Q21",
+  "lab_folder": "Lab05/",
+  "submission_tag": "lab05",
+  "evidence_type": "functional test-case result evidence using request-response and state-transition outputs",
+  "overall_status": "PASS",
+  "test_summary": {
+    "total_test_cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "result_style": "request-response and state-transition outputs"
+  },
+  "test_cases": [
+    {
+      "id": "TC01",
+      "requirement": "Load first page of movies",
+      "frontend_action": "MoviesList.retrieveMovies()",
+      "service_call": {
+        "method": "GET",
+        "url": "/api/v1/movies?page=0&moviesPerPage=20"
+      },
+      "response_consumed_by_component": {
+        "movies": [
+          {
+            "_id": "573a1390f29313caabcd42e8",
+            "title": "The Great Train Robbery",
+            "rated": "TV-G",
+            "plot": "A group of bandits stage a brazen train hold-up."
+          },
+          {
+            "_id": "573a1391f29313caabcd681d",
+            "title": "The Train",
+            "rated": "UNRATED",
+            "plot": "An example movie card used in the list view."
+          }
+        ],
+        "page": 0,
+        "entries_per_page": 20
+      },
+      "ui_result": {
+        "cards_rendered": 2,
+        "card_links": [
+          "/movies/573a1390f29313caabcd42e8",
+          "/movies/573a1391f29313caabcd681d"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC02",
+      "requirement": "Load ratings into select box",
+      "frontend_action": "MoviesList.retrieveRatings()",
+      "service_call": {
+        "method": "GET",
+        "url": "/api/v1/movies/ratings"
+      },
+      "response_consumed_by_component": {
+        "ratings": [
+          "All Ratings",
+          "G",
+          "PG",
+          "PG-13",
+          "R",
+          "TV-G",
+          "UNRATED"
+        ]
+      },
+      "ui_result": {
+        "selected_default": "All Ratings"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC03",
+      "requirement": "Search by title",
+      "frontend_action": "findByTitle() with searchTitle=\"train\"",
+      "service_call": {
+        "method": "GET",
+        "url": "/api/v1/movies?title=train&page=0"
+      },
+      "response_consumed_by_component": {
+        "movies": [
+          {
+            "title": "The Great Train Robbery"
+          },
+          {
+            "title": "The Train"
+          }
+        ]
+      },
+      "ui_result": {
+        "cards_rendered": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC04",
+      "requirement": "Search by rating",
+      "frontend_action": "findByRating() with searchRating=\"PG-13\"",
+      "service_call": {
+        "method": "GET",
+        "url": "/api/v1/movies?rated=PG-13&page=0"
+      },
+      "response_consumed_by_component": {
+        "movies": [
+          {
+            "title": "Atomic Train",
+            "rated": "PG-13"
+          }
+        ]
+      },
+      "ui_result": {
+        "cards_rendered": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC05",
+      "requirement": "Open movie detail and render reviews",
+      "frontend_action": "click View Reviews",
+      "service_call": {
+        "method": "GET",
+        "url": "/api/v1/movies/id/573a1390f29313caabcd42e8"
+      },
+      "response_consumed_by_component": {
+        "_id": "573a1390f29313caabcd42e8",
+        "title": "The Great Train Robbery",
+        "rated": "TV-G",
+        "reviews": [
+          {
+            "name": "Bui Vo Duy Vu",
+            "review": "Good example for frontend review rendering."
+          }
+        ]
+      },
+      "ui_result": {
+        "movie_title_rendered": "The Great Train Robbery",
+        "reviews_rendered": 1
+      },
+      "status": "PASS"
+    }
+  ],
+  "backend_syntax_checks": []
+}

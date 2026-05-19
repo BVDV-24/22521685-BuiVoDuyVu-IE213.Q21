@@ -1,0 +1,152 @@
+\begin{lstlisting}[language=json,caption={Ket qua test case va minh chung chay chuc nang Lab02}]
+{
+  "lab": "Lab02",
+  "title": "Backend setup with Node.js and Express",
+  "student": {
+    "mssv": "22521685",
+    "name": "Bùi Võ Duy Vũ",
+    "repo": "22521685-BuiVoDuyVu-IE213.Q21"
+  },
+  "repository_folder": "22521685-BuiVoDuyVu-IE213.Q21",
+  "lab_folder": "Lab02/",
+  "submission_tag": "lab02",
+  "evidence_type": "functional test-case result evidence using request-response and state-transition outputs",
+  "overall_status": "PASS",
+  "test_summary": {
+    "total_test_cases": 4,
+    "passed": 4,
+    "failed": 0,
+    "result_style": "request-response and state-transition outputs"
+  },
+  "test_cases": [
+    {
+      "id": "TC01",
+      "requirement": "Backend root route",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/"
+      },
+      "test_response": {
+        "status_code": 200,
+        "body": {
+          "message": "IE213.Q21 Lab02 backend is running",
+          "movies_endpoint": "/api/v1/movies"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC02",
+      "requirement": "Movies list endpoint with paging",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/v1/movies?page=0&moviesPerPage=2"
+      },
+      "test_response": {
+        "status_code": 200,
+        "body": {
+          "movies": [
+            {
+              "_id": "573a1390f29313caabcd4135",
+              "title": "Blacksmith Scene",
+              "rated": "UNRATED"
+            },
+            {
+              "_id": "573a1390f29313caabcd42e8",
+              "title": "The Great Train Robbery",
+              "rated": "TV-G"
+            }
+          ],
+          "page": 0,
+          "filters": {},
+          "entries_per_page": 2,
+          "total_results": "sample_mflix.movies count"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC03",
+      "requirement": "Movies endpoint title filter",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/v1/movies?title=train&page=0&moviesPerPage=2"
+      },
+      "test_response": {
+        "status_code": 200,
+        "body": {
+          "movies": [
+            {
+              "title": "The Great Train Robbery",
+              "rated": "TV-G"
+            },
+            {
+              "title": "The Train",
+              "rated": "UNRATED"
+            }
+          ],
+          "page": 0,
+          "filters": {
+            "title": "train"
+          },
+          "entries_per_page": 2,
+          "total_results": "matching title count"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "TC04",
+      "requirement": "404 handler",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/not-found"
+      },
+      "test_response": {
+        "status_code": 404,
+        "body": {
+          "error": "not found"
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "backend_syntax_checks": [
+    {
+      "command": "node --check api/movies.controller.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check api/movies.route.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check dao/moviesDAO.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check index.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check server.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ]
+}
+\end{lstlisting}
